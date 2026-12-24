@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anandi-world-v1';
+const CACHE_NAME = 'anandi-world-v2';
 const ASSETS = [
   './',
   './index.html',
