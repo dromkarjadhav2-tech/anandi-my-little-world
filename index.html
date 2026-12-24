@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ANANDI – My Little World</title>
+  <meta name="theme-color" content="#F97316" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root {
+      --bg: #FFF7ED;
+      --card: #FFFFFF;
+      --primary: #F97316;
+      --secondary: #0EA5E9;
+      --green: #10B981;
+      --pink: #EC4899;
+      --purple: #8B5CF6;
+      --yellow: #F59E0B;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --radius: 24px;
+      --shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #FFF7ED 0%, #F0F9FF 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, #FB923C, #F43F5E);
+      display: grid; place-items: center; font-size: 24px; color: #fff;
+    }
+    .brand h1 { margin: 0; font-size: 18px; line-height: 1.1; color: #EA580C; }
+    .brand p { margin: 0; font-size: 11px; color: var(--muted); }
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      border: none; background: #FFEDD5; color: #EA580C;
+      padding: 8px 12px; border-radius: 14px; font-weight: 700;
+      font-size: 13px; cursor: pointer;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    .cat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: transform 0.15s ease;
+      user-select: none;
+    }
+    .cat-card:active { transform: scale(0.95); }
+    .cat-emoji { font-size: 42px; display: block; margin-bottom: 8px; }
+    .cat-title { font-weight: 800; font-size: 15px; color: var(--text); }
+    .cat-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .section-bar {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .back-btn {
+      border: none; background: #E0F2FE; color: #0369A1;
+      padding: 10px 14px; border-radius: 16px; font-weight: 800;
+      font-size: 15px; cursor: pointer;
+    }
+    .section-title { font-size: 20px; font-weight: 900; margin: 0; }
+
+    .item-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .big-emoji { font-size: 84px; line-height: 1.2; margin: 8px 0; display: block; }
+    .names-row { margin: 12px 0; font-size: 19px; font-weight: 800; }
+    .lang-btns {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
+    }
+    .btn {
+      border: none; border-radius: 16px; padding: 12px 10px;
+      font-size: 14px; font-weight: 800; cursor: pointer; color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-en { background: #3B82F6; }
+    .btn-mr { background: #F97316; }
+    .btn-hi { background: #10B981; }
+    .btn-pink { background: #EC4899; }
+    .btn-purple { background: #8B5CF6; }
+    .btn-yellow { background: #F59E0B; color: #1F2937; }
+    .btn-gray { background: #E5E7EB; color: #1F2937; }
+
+    .controls-row {
+      display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap;
+    }
+    .cactus-stage {
+      background: linear-gradient(180deg, #DCFCE7, #ECFDF5);
+      border-radius: 28px;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .cactus-char {
+      font-size: 108px;
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+    .cactus-talk { animation: wiggle 0.45s infinite alternate ease-in-out; }
+    @keyframes wiggle {
+      from { transform: rotate(-7deg) scale(1.04); }
+      to { transform: rotate(7deg) scale(1.08); }
+    }
+    .mic-btn {
+      width: 84px; height: 84px; border-radius: 50%;
+      border: none; background: #EF4444; color: #fff;
+      font-size: 36px; box-shadow: 0 8px 20px rgba(239,68,68,0.35);
+      cursor: pointer; margin: 12px auto; display: grid; place-items: center;
+    }
+    .mic-btn.listening { background: #10B981; animation: pulse 1s infinite; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+      70% { box-shadow: 0 0 0 18px rgba(16,185,129,0); }
+      100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+    }
+
+    .flashcard {
+      border-radius: 28px; padding: 36px 20px; text-align: center;
+      box-shadow: var(--shadow); margin: 12px 0; min-height: 290px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      transition: background 0.3s ease;
+    }
+    .fc-bw { background: #000000; color: #FFFFFF; }
+    .fc-light { background: #FFFFFF; color: #111827; border: 4px solid #E5E7EB; }
+
+    .game-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px;
+    }
+    .game-opt {
+      background: #fff; border: 4px solid #E5E7EB; border-radius: 24px;
+      padding: 20px; text-align: center; font-size: 56px; cursor: pointer;
+    }
+    .game-opt.correct { border-color: #10B981; background: #DCFCE7; }
+    .game-opt.wrong { border-color: #F59E0B; background: #FEF3C7; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #FFFFFF; border-top: 1px solid #F3F4F6;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px; z-index: 30;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.05);
+    }
+    .nav-item {
+      border: none; background: transparent; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center;
+      font-size: 11px; font-weight: 700; color: var(--muted); gap: 2px;
+    }
+    .nav-item span:first-child { font-size: 22px; }
+    .nav-item.active { color: var(--primary); }
+
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: #FEF3C7; color: #92400E;
+    }
+    input, select, textarea {
+      width: 100%; padding: 12px; border-radius: 14px;
+      border: 2px solid #E5E7EB; font-size: 15px; margin-top: 6px;
+    }
+    .form-group { margin-bottom: 14px; text-align: left; }
+    .hidden { display: none !important; }
+    .list-item {
+      background: #fff; border-radius: 18px; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .pin-box { max-width: 320px; margin: 20px auto; text-align: center; }
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      background: #111827; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; z-index: 50; display: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">🌟</div>
+    <div>
+      <h1>ANANDI – My Little World</h1>
+      <p>Little Steps, Big Discoveries</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" id="installBtn" style="display:none;">📲 Install</button>
+    <button class="icon-btn" onclick="openParentGate()">🔒 Parent</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="goHome()"><span>🏠</span><span>Home</span></button>
+  <button class="nav-item" onclick="openSection('cactus')"><span>🌵</span><span>Cactus</span></button>
+  <button class="nav-item" onclick="openSection('flashcards')"><span>🃏</span><span>Cards</span></button>
+  <button class="nav-item" onclick="openSection('games')"><span>🎮</span><span>Games</span></button>
+  <button class="nav-item" onclick="openSection('spiritual')"><span>🙏</span><span>Devotional</span></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ========== STATE & STORAGE ==========
+const DEFAULT_SETTINGS = {
+  pin: '1234',
+  defaultLang: 'mr',
+  speechRate: 0.9,
+  cardSpeedSec: 4,
+  screenLimitMin: 20,
+  customItems: []
+};
+
+let settings = JSON.parse(localStorage.getItem('anandi_settings') || 'null') || { ...DEFAULT_SETTINGS };
+let activityLog = JSON.parse(localStorage.getItem('anandi_log') || '[]');
+let currentView = 'home';
+let currentCat = null;
+let fcIndex = 0;
+let fcMode = 'color';
+let fcTimer = null;
+let deferredPrompt = null;
+
+function saveSettings() {
+  localStorage.setItem('anandi_settings', JSON.stringify(settings));
+}
+function logActivity(label) {
+  activityLog.unshift({ label, time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) });
+  if (activityLog.length > 40) activityLog.pop();
+  localStorage.setItem('anandi_log', JSON.stringify(activityLog));
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2200);
+}
+
+// ========== TRILINGUAL CONTENT DATABASE ==========
+const CATEGORIES = [
+  { id: 'abc', title: 'My ABC World', sub: 'A–Z & Phonics', emoji: '🔤', bg: '#DBEAFE' },
+  { id: 'marathi', title: 'मराठी मुळाक्षरे', sub: 'स्वर आणि व्यंजन', emoji: 'अ', bg: '#FFEDD5' },
+  { id: 'hindi', title: 'हिंदी वर्णमाला', sub: 'स्वर और व्यंजन', emoji: 'आ', bg: '#DCFCE7' },
+  { id: 'fruits', title: 'Fruits & Veg', sub: 'फळे आणि भाज्या', emoji: '🍎', bg: '#FEE2E2' },
+  { id: 'animals', title: 'Animals & Birds', sub: 'प्राणी आणि पक्षी', emoji: '🦁', bg: '#FEF3C7' },
+  { id: 'flowers', title: 'Flowers & Nature', sub: 'फुले आणि निसर्ग', emoji: '🌸', bg: '#FCE7F3' },
+  { id: 'vehicles', title: 'Vehicles', sub: 'वाहने आणि प्रवास', emoji: '🚗', bg: '#E0E7FF' },
+  { id: 'colors', title: 'Colours & Shapes', sub: 'रंग आणि आकार', emoji: '🎨', bg: '#F3E8FF' },
+  { id: 'body', title: 'Body Parts', sub: 'शरीराचे अवयव', emoji: '👀', bg: '#CCFBF1' },
+  { id: 'family', title: 'My Family', sub: 'माझे कुटुंब', emoji: '👨‍👩‍👧', bg: '#FFE4E6' },
+  { id: 'cactus', title: 'Talking Cactus', sub: 'AI बोलणारा मित्र', emoji: '🌵', bg: '#DCFCE7' },
+  { id: 'flashcards', title: 'Flash Cards', sub: 'व्हिज्युअल कार्ड्स', emoji: '🃏', bg: '#E0F2FE' },
+  { id: 'games', title: 'Brain Games', sub: 'सोपे खेळ (18m+)', emoji: '🎮', bg: '#FEF9C3' },
+  { id: 'songs', title: 'Songs & Rhymes', sub: 'गाणी आणि बडबडगीते', emoji: '🎵', bg: '#FAE8FF' },
+  { id: 'spiritual', title: 'Spiritual World', sub: 'भक्ती आणि मंत्र', emoji: '🙏', bg: '#FFEDD5' },
+  { id: 'stories', title: 'Stories & Bedtime', sub: 'छान छान गोष्टी', emoji: '📖', bg: '#E0E7FF' },
+  { id: 'activities', title: 'Fun Activities', sub: 'स्क्रीन-फ्री खेळ', emoji: '🧸', bg: '#DCFCE7' },
+  { id: 'parent', title: 'Parent Mode', sub: 'सेटिंग्ज व रिपोर्ट', emoji: '🔒', bg: '#F3F4F6' }
+];
+
+const DB = {
+  abc: [
+    { e:'🍎', en:'A – Apple', mr:'ए – सफरचंद', hi:'ए – सेब', desc:'A says /æ/ like Apple' },
+    { e:'⚽', en:'B – Ball', mr:'बी – चेंडू', hi:'बी – गेंद', desc:'B says /b/ like Ball' },
+    { e:'🐱', en:'C – Cat', mr:'सी – मांजर', hi:'सी – बिल्ली', desc:'C says /k/ like Cat' },
+    { e:'🐶', en:'D – Dog', mr:'डी – कुत्रा', hi:'डी – कुत्ता', desc:'D says /d/ like Dog' },
+    { e:'🐘', en:'E – Elephant', mr:'ई – हत्ती', hi:'ई – हाथी', desc:'E says /e/ like Elephant' },
+    { e:'🐟', en:'F – Fish', mr:'एफ – मासा', hi:'एफ – मछली', desc:'F says /f/ like Fish' },
+    { e:'🍇', en:'G – Grapes', mr:'जी – द्राक्षे', hi:'जी – अंगूर', desc:'G says /g/ like Grapes' },
+    { e:'🏠', en:'H – House', mr:'एच – घर', hi:'एच – घर', desc:'H says /h/ like House' },
+    { e:'🍦', en:'I – Ice cream', mr:'आय – आईस्क्रीम', hi:'आई – आइसक्रीम', desc:'I says /ɪ/ like Ice cream' },
+    { e:'🦁', en:'L – Lion', mr:'एल – सिंह', hi:'एल – शेर', desc:'L says /l/ like Lion' },
+    { e:'🥭', en:'M – Mango', mr:'एम – आंबा', hi:'एम – आम', desc:'M says /m/ like Mango' },
+    { e:'🌞', en:'S – Sun', mr:'एस – सूर्य', hi:'एस – सूरज', desc:'S says /s/ like Sun' }
+  ],
+  marathi: [
+    { e:'🍍', en:'A – Ananas', mr:'अ – अननस', hi:'अ – अनानास' },
+    { e:'👨‍🍼', en:'Aa – Aai', mr:'आ – आई', hi:'आ – माँ' },
+    { e:'🍋', en:'I – Idlimbu', mr:'इ – इडलिंबू', hi:'इ – इमली' },
+    { e:'🌺', en:'U – Ukhala', mr:'उ – उखळ', hi:'उ – उल्लू' },
+    { e:'🪷', en:'K – Kamal', mr:'क – कमळ', hi:'क – कमल' },
+    { e:'🏠', en:'Gh – Ghar', mr:'घ – घर', hi:'घ – घर' },
+    { e:'🦚', en:'M – Mor', mr:'म – मोर', hi:'म – मोर' },
+    { e:'🐘', en:'H – Hatti', mr:'ह – हत्ती', hi:'ह – हाथी' }
+  ],
+  hindi: [
+    { e:'🥭', en:'Aa – Aam', mr:'आ – आंबा', hi:'आ – आम' },
+    { e:'🥔', en:'A – Aaloo', mr:'अ – बटाटा', hi:'अ – आलू' },
+    { e:'🪷', en:'K – Kamal', mr:'क – कमळ', hi:'क – कमल' },
+    { e:'🐰', en:'Kh – Khargosh', mr:'ख – ससा', hi:'ख – खरगोश' },
+    { e:'🐄', en:'G – Gaay', mr:'ग – गाय', hi:'ग – गाय' },
+    { e:'🌙', en:'Ch – Chaand', mr:'च – चंद्र', hi:'च – चाँद' },
+    { e:'🐟', en:'M – Machhli', mr:'म – मासा', hi:'म – मछली' }
+  ],
+  fruits: [
+    { e:'🍎', en:'Apple', mr:'सफरचंद', hi:'सेब' },
+    { e:'🍌', en:'Banana', mr:'केळे', hi:'केला' },
+    { e:'🥭', en:'Mango', mr:'आंबा', hi:'आम' },
+    { e:'🍊', en:'Orange', mr:'संत्री', hi:'संतरा' },
+    { e:'🍇', en:'Grapes', mr:'द्राक्षे', hi:'अंगूर' },
+    { e:'🍉', en:'Watermelon', mr:'कलिंगड', hi:'तरबूज' },
+    { e:'🍓', en:'Strawberry', mr:'स्ट्रॉबेरी', hi:'स्ट्रॉबेरी' },
+    { e:'🍍', en:'Pineapple', mr:'अननस', hi:'अनानास' },
+    { e:'🥔', en:'Potato', mr:'बटाटा', hi:'आलू' },
+    { e:'🍅', en:'Tomato', mr:'टोमॅटो', hi:'टमाटर' },
+    { e:'🥕', en:'Carrot', mr:'गाजर', hi:'गाजर' },
+    { e:'🧅', en:'Onion', mr:'कांदा', hi:'प्याज़' }
+  ],
+  animals: [
+    { e:'🦁', en:'Lion', mr:'सिंह', hi:'शेर', sound:'roar' },
+    { e:'🐘', en:'Elephant', mr:'हत्ती', hi:'हाथी', sound:'trumpet' },
+    { e:'🐶', en:'Dog', mr:'कुत्रा', hi:'कुत्ता', sound:'bark' },
+    { e:'🐱', en:'Cat', mr:'मांजर', hi:'बिल्ली', sound:'meow' },
+    { e:'🐄', en:'Cow', mr:'गाय', hi:'गाय', sound:'moo' },
+    { e:'🐒', en:'Monkey', mr:'माकड', hi:'बंदर' },
+    { e:'🐰', en:'Rabbit', mr:'ससा', hi:'खरगोश' },
+    { e:'🦚', en:'Peacock', mr:'मोर', hi:'मोर' },
+    { e:'🦜', en:'Parrot', mr:'पोपट', hi:'तोता' },
+    { e:'🦆', en:'Duck', mr:'बदक', hi:'बत्तख', sound:'quack' }
+  ],
+  flowers: [
+    { e:'🌹', en:'Rose', mr:'गुलाब', hi:'गुलाब' },
+    { e:'🪷', en:'Lotus', mr:'कमळ', hi:'कमल' },
+    { e:'🌻', en:'Sunflower', mr:'सूर्यफूल', hi:'सूरजमुखी' },
+    { e:'🌞', en:'Sun', mr:'सूर्य', hi:'सूरज' },
+    { e:'🌙', en:'Moon', mr:'चंद्र', hi:'चाँद' },
+    { e:'⭐', en:'Star', mr:'तारा', hi:'तारा' },
+    { e:'🌈', en:'Rainbow', mr:'इंद्रधनुष्य', hi:'इंद्रधनुष' },
+    { e:'🌳', en:'Tree', mr:'झाड', hi:'पेड़' }
+  ],
+  vehicles: [
+    { e:'🚗', en:'Car', mr:'कार', hi:'कार' },
+    { e:'🚌', en:'Bus', mr:'बस', hi:'बस' },
+    { e:'🚂', en:'Train', mr:'रेल्वे', hi:'ट्रेन' },
+    { e:'✈️', en:'Aeroplane', mr:'विमान', hi:'हवाई जहाज़' },
+    { e:'🚲', en:'Bicycle', mr:'सायकल', hi:'साइकिल' },
+    { e:'🚑', en:'Ambulance', mr:'रुग्णवाहिका', hi:'एम्बुलेंस' },
+    { e:'🚒', en:'Fire Engine', mr:'अग्निशामक गाडी', hi:'दमकल' }
+  ],
+  colors: [
+    { e:'🔴', en:'Red Circle', mr:'लाल वर्तुळ', hi:'लाल गोला' },
+    { e:'🔵', en:'Blue Circle', mr:'निळे वर्तुळ', hi:'नीला गोला' },
+    { e:'🟡', en:'Yellow', mr:'पिवळा', hi:'पीला' },
+    { e:'🟢', en:'Green', mr:'हिरवा', hi:'हरा' },
+    { e:'🟧', en:'Orange Square', mr:'केशरी चौरस', hi:'नारंगी चौकोर' },
+    { e:'🔺', en:'Triangle', mr:'त्रिकोण', hi:'त्रिभुज' }
+  ],
+  body: [
+    { e:'👀', en:'Eyes', mr:'डोळे', hi:'आँखें' },
+    { e:'👃', en:'Nose', mr:'नाक', hi:'नाक' },
+    { e:'👂', en:'Ears', mr:'कान', hi:'कान' },
+    { e:'👄', en:'Mouth', mr:'तोंड', hi:'मुँह' },
+    { e:'✋', en:'Hands', mr:'हात', hi:'हाथ' },
+    { e:'🦶', en:'Feet', mr:'पाय', hi:'पैर' }
+  ],
+  family: [
+    { e:'👩', en:'Mama', mr:'आई', hi:'मम्मी' },
+    { e:'👨', en:'Papa', mr:'बाबा', hi:'पापा' },
+    { e:'👴', en:'Grandpa', mr:'आजोबा', hi:'दादाजी' },
+    { e:'👵', en:'Grandma', mr:'आजी', hi:'दादीजी' },
+    { e:'👧', en:'Anandi', mr:'आनंदी', hi:'आनंदी' }
+  ],
+  spiritual: [
+    { e:'🐘', en:'Shri Ganesh', mr:'श्री गणेश', hi:'श्री गणेश', mantra:'ॐ गं गणपतये नमः' },
+    { e:'🙏', en:'Shri Swami Samarth', mr:'श्री स्वामी समर्थ', hi:'श्री स्वामी समर्थ', mantra:'श्री स्वामी समर्थ जय जय स्वामी समर्थ' },
+    { e:'🕉️', en:'Bhagwan Shiv', mr:'भगवान शिव', hi:'भगवान शिव', mantra:'ॐ नमः शिवाय' },
+    { e:'🏹', en:'Shri Ram', mr:'श्रीराम', hi:'श्रीराम', mantra:'श्री राम जय राम जय जय राम' },
+    { e:'🪈', en:'Shri Krishna', mr:'श्रीकृष्ण', hi:'श्रीकृष्ण', mantra:'हरे कृष्ण हरे कृष्ण' },
+    { e:'🌞', en:'Surya Dev', mr:'सूर्यदेव', hi:'सूर्यदेव', mantra:'ॐ सूर्याय नमः' }
+  ],
+  stories: [
+    { e:'🐰', title:'दयाळू ससा आणि कासव', text:'एक छान छोटा ससा होता. तो आणि त्याचा मित्र कासव दोघेही आनंदाने जंगलात फिरायला गेले. त्यांनी एकत्र फळे खाल्ली आणि चांगले मित्र झाले.' },
+    { e:'🐘', title:'आनंदी हत्तीदादा', text:'जंगलात एक मोठा पण खूप दयाळू हत्ती राहत होता. तो आपल्या सोंडेने झाडांना पाणी घालायचा आणि सगळ्या पक्ष्यांना मदत करायचा.' },
+    { e:'🌙', title:'चांदोबाची झोप', text:'रात्र झाली की आकाशात शांत चांदोबा येतो. तो आनंदीला गोड शुभरात्री सांगतो आणि छान छान स्वप्नांसाठी शुभेच्छा देतो.' }
+  ],
+  songs: [
+    { e:'⭐', title:'Twinkle Little Star (EN)', text:'Twinkle, twinkle, little star, sparkling softly from afar. Good night baby, sleep so tight!' },
+    { e:'🌧️', title:'पाऊस गाणे (MR)', text:'टप टप पडतो पाऊस, आनंदीला आवडतो पाऊस. छत्री घेऊन बाहेर जाऊ, छान छान खेळ खेळू!' },
+    { e:'🌙', title:'चाँद वाला गीत (HI)', text:'प्यारा चंदा आया है, मीठी नींद लाया है। छोटे तारे गाते हैं, लोरी हमें सुनाते हैं।' }
+  ],
+  activities: [
+    { e:'🔴', title:'Find Something Red', mr:'खोलीत लाल रंगाची वस्तू शोधा.' },
+    { e:'👃', title:'Show Me Your Nose', mr:'तुझे नाक कुठे आहे ते दाखव.' },
+    { e:'👏', title:'Clap Your Hands', mr:'आई-बाबांसोबत छान टाळ्या वाजव.' },
+    { e:'🧸', title:'Put Toys in Basket', mr:'खेळणी टोपलीत व्यवस्थित ठेव.' },
+    { e:'💃', title:'Dance Together', mr:'संगीत लावून ३० सेकंद नाचूया!' }
+  ]
+};
+
+// ========== AUDIO ENGINE ==========
+function speak(text, langCode = 'mr-IN', rate = null) {
+  if (!('speechSynthesis' in window)) {
+    showToast('Speech not supported on this browser');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = langCode;
+  u.rate = rate || settings.speechRate || 0.9;
+  u.pitch = 1.05;
+  window.speechSynthesis.speak(u);
+}
+
+function playTone(type) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    if (type === 'yay') {
+      osc.frequency.setValueAtTime(523, ctx.currentTime);
+      osc.frequency.setValueAtTime(659, ctx.currentTime + 0.12);
+      osc.frequency.setValueAtTime(784, ctx.currentTime + 0.24);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      osc.start(); osc.stop(ctx.currentTime + 0.42);
+    } else if (type === 'boop') {
+      osc.frequency.setValueAtTime(320, ctx.currentTime);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      osc.start(); osc.stop(ctx.currentTime + 0.18);
+   
