@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ANANDI – My Little World v3.0</title>
+  <meta name="theme-color" content="#F97316" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root {
+      --bg: #FFF7ED; --card: #FFFFFF; --primary: #F97316;
+      --secondary: #0EA5E9; --green: #10B981; --pink: #EC4899;
+      --purple: #8B5CF6; --yellow: #F59E0B; --text: #1F2937;
+      --muted: #6B7280; --radius: 22px; --shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #FFF7ED 0%, #F0F9FF 100%);
+      color: var(--text); min-height: 100vh; padding-bottom: 92px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+      padding: 10px 14px; display: flex; align-items: center;
+      justify-content: space-between; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #FB923C, #F43F5E);
+      display: grid; place-items: center; font-size: 22px; color: #fff;
+    }
+    .brand h1 { margin: 0; font-size: 16px; color: #EA580C; }
+    .brand p { margin: 0; font-size: 11px; color: var(--muted); }
+    .icon-btn {
+      border: none; background: #FFEDD5; color: #EA580C;
+      padding: 8px 11px; border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+    main { max-width: 780px; margin: 0 auto; padding: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    .cat-card {
+      border-radius: var(--radius); padding: 16px 10px; text-align: center;
+      box-shadow: var(--shadow); cursor: pointer; transition: transform 0.12s;
+    }
+    .cat-card:active { transform: scale(0.95); }
+    .cat-emoji { font-size: 38px; display: block; margin-bottom: 6px; }
+    .cat-title { font-weight: 800; font-size: 14px; }
+    .cat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .section-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .back-btn {
+      border: none; background: #E0F2FE; color: #0369A1;
+      padding: 9px 13px; border-radius: 14px; font-weight: 800; font-size: 14px; cursor: pointer;
+    }
+    .section-title { font-size: 19px; font-weight: 900; margin: 0; }
+    .item-card {
+      background: #fff; border-radius: var(--radius); padding: 16px;
+      text-align: center; box-shadow: var(--shadow); margin-bottom: 12px;
+    }
+    .big-emoji { font-size: 62px; line-height: 1.1; display: block; margin-bottom: 6px; }
+    .letter-badge {
+      display: inline-block; font-size: 38px; font-weight: 900;
+      color: #EA580C; background: #FFEDD5; padding: 6px 18px; border-radius: 18px; margin-bottom: 6px;
+    }
+    .lang-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .btn {
+      border: none; border-radius: 14px; padding: 11px 8px;
+      font-size: 13px; font-weight: 800; cursor: pointer; color: #fff;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-en { background: #3B82F6; } .btn-mr { background: #F97316; }
+    .btn-hi { background: #10B981; } .btn-sa { background: #8B5CF6; }
+    .btn-pink { background: #EC4899; } .btn-gray { background: #E5E7EB; color: #1F2937; }
+    .controls-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+
+    /* Visual Musical Instruments */
+    .tabla-stage { display: flex; justify-content: center; gap: 18px; padding: 14px 0; }
+    .tabla-drum {
+      width: 126px; height: 126px; border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, #1F2937 0 28%, #FDE68A 29% 68%, #92400E 69% 100%);
+      border: 6px solid #78350F; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px;
+      color: #fff; font-weight: 900; font-size: 13px; cursor: pointer; transition: transform 0.1s;
+    }
+    .tabla-drum.baya { width: 140px; height: 140px; background: radial-gradient(circle at 38% 45%, #1F2937 0 26%, #E5E7EB 27% 68%, #4B5563 69% 100%); border-color: #374151; }
+    .hit-anim { animation: drumHit 0.25s ease; }
+    @keyframes drumHit { 0%{transform:scale(0.92);box-shadow:0 0 0 14px rgba(249,115,22,0.45);} 100%{transform:scale(1);} }
+
+    .guitar-body {
+      background: linear-gradient(90deg, #78350F, #B45309, #92400E);
+      border-radius: 20px; padding: 18px 12px; position: relative; overflow: hidden;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.35);
+    }
+    .guitar-hole {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+      width: 110px; height: 110px; border-radius: 50%; background: #1C1917; border: 6px solid #FDE68A; opacity: 0.85;
+    }
+    .guitar-string {
+      position: relative; z-index: 2; width: 100%; height: 28px; margin: 4px 0;
+      background: transparent; border: none; cursor: pointer; display: flex; align-items: center;
+    }
+    .guitar-string::before {
+      content: ''; display: block; width: 100%; height: 4px; border-radius: 4px;
+      background: linear-gradient(90deg, #E5E7EB, #FCD34D, #E5E7EB);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    }
+    .guitar-string.pluck::before { animation: vibrate 0.35s linear; }
+    @keyframes vibrate {
+      0%,100%{transform:translateY(0);} 20%{transform:translateY(-5px);background:#FDE047;}
+      40%{transform:translateY(5px);} 60%{transform:translateY(-3px);} 80%{transform:translateY(3px);}
+    }
+
+    .piano { display: flex; gap: 4px; justify-content: center; overflow-x: auto; padding: 8px 0; }
+    .piano-key {
+      min-width: 44px; height: 132px; background: #fff; border: 2px solid #D1D5DB;
+      border-radius: 0 0 12px 12px; font-weight: 800; font-size: 12px;
+      display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px;
+      cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    .piano-key.key-lit { background: #FDE68A; transform: translateY(4px); }
+
+    .inst-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    @media (min-width: 560px) { .inst-grid { grid-template-columns: repeat(3, 1fr); } }
+    .inst-pad {
+      border: none; border-radius: 20px; padding: 16px 10px; color: #fff;
+      font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform 0.12s;
+    }
+    .inst-pad span { font-size: 38px; }
+    .inst-pad.playing { animation: instPop 0.35s ease; }
+    @keyframes instPop { 0%{transform:scale(0.9);filter:brightness(1.3);} 50%{transform:scale(1.08);} 100%{transform:scale(1);} }
+
+    /* Talking Cactus */
+    .cactus-stage { background: linear-gradient(180deg, #DCFCE7, #ECFDF5); border-radius: 28px; padding: 22px 14px; text-align: center; box-shadow: var(--shadow); }
+    .cactus-char { font-size: 110px; display: inline-block; }
+    .cactus-dance { animation: dance 0.38s infinite alternate ease-in-out; }
+    @keyframes dance { from{transform:rotate(-10deg) scale(1.05);} to{transform:rotate(10deg) translateY(-10px) scale(1.1);} }
+    .mic-btn {
+      width: 82px; height: 82px; border-radius: 50%; border: none; background: #EF4444;
+      color: #fff; font-size: 36px; margin: 12px auto; display: grid; place-items: center; cursor: pointer;
+    }
+    .mic-btn.listening { background: #10B981; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(16,185,129,.5);} 70%{box-shadow:0 0 0 18px rgba(16,185,129,0);} 100%{box-shadow:0 0 0 0 rgba(16,185,129,0);} }
+
+    /* Mirror */
+    .mirror-box { border-radius: 28px; overflow: hidden; border: 8px solid #F59E0B; background: #111827; box-shadow: var(--shadow); }
+    .mirror-box video { width: 100%; height: 60vh; object-fit: cover; transform: scaleX(-1); display: block; }
+
+    /* Tabs & Stories */
+    .tab-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .story-body { font-size: 16px; line-height: 1.7; text-align: left; white-space: pre-line; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid #F3F4F6; display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px; z-index: 30; box-shadow: 0 -4px 16px rgba(0,0,0,0.05);
+    }
+    .nav-item {
+      border: none; background: transparent; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center;
+      font-size: 11px; font-weight: 700; color: var(--muted); gap: 2px;
+    }
+    .nav-item span:first-child { font-size: 21px; }
+    .nav-item.active { color: var(--primary); }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #FEF3C7; color: #92400E; }
+    input, select { width: 100%; padding: 11px; border-radius: 12px; border: 2px solid #E5E7EB; font-size: 15px; margin-top: 5px; }
+    .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 50; display: none; }
+    .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 560px) { .mini-grid { grid-template-columns: repeat(3, 1fr); } }
+    .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+    .game-opt { background: #fff; border: 4px solid #E5E7EB; border-radius: 22px; padding: 20px; font-size: 56px; cursor: pointer; }
+    .game-opt.correct { border-color: #10B981; background: #DCFCE7; }
+    .game-opt.wrong { border-color: #F59E0B; background: #FEF3C7; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">🌟</div>
+    <div>
+      <h1>ANANDI – My Little World</h1>
+      <p>V3.0 • 40+ Fruits • 18 Instruments • 36 Stories</p>
+    </div>
+  </div>
+  <button class="icon-btn" onclick="openParentGate()">🔒 Parent</button>
+</header>
+
+<main id="app"></main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="goHome()"><span>🏠</span><span>Home</span></button>
+  <button class="nav-item" onclick="openSection('cactus')"><span>🌵</span><span>Cactus</span></button>
+  <button class="nav-item" onclick="openSection('music')"><span>🎹</span><span>Music</span></button>
+  <button class="nav-item" onclick="openSection('mirror')"><span>🪞</span><span>Mirror</span></button>
+  <button class="nav-item" onclick="openSection('stories')"><span>📖</span><span>Stories</span></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let settings = JSON.parse(localStorage.getItem('anandi_settings') || 'null') || { pin: '1234', defaultLang: 'mr', speechRate: 0.9 };
+let mirrorStream = null;
+let audioCtx = null;
+let storyTab = 'mr';
+
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function stopMirror() {
+  if (mirrorStream) { mirrorStream.getTracks().forEach(t => t.stop()); mirrorStream = null; }
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2200);
+}
+function esc(s) { return String(s || '').replace(/'/g, "\\'"); }
+function speak(text, lang = 'mr-IN', rate = null, pitch = 1.05) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang; u.rate = rate || settings.speechRate || 0.9; u.pitch = pitch;
+  window.speechSynthesis.speak(u);
+}
+
+const CATEGORIES = [
+  { id: 'abc', title: 'English ABC', sub: 'A for Apple – Z for Zebra', emoji: '🔤', bg: '#DBEAFE' },
+  { id: 'marathi', title: 'मराठी वर्णमाला', sub: 'सर्व स्वर व व्यंजन', emoji: 'अ', bg: '#FFEDD5' },
+  { id: 'hindi', title: 'हिंदी वर्णमाला', sub: 'सभी स्वर और व्यंजन', emoji: 'आ', bg: '#DCFCE7' },
+  { id: 'sanskrit', title: 'संस्कृत वर्णमाला', sub: 'संस्कृत अक्षराणि', emoji: 'ॐ', bg: '#F3E8FF' },
+  { id: 'fruits', title: 'Fruits & Veg', sub: '40+ फळे आणि भाज्या', emoji: '🍎', bg: '#FEE2E2' },
+  { id: 'animals', title: 'Animals & Reptiles', sub: '25+ प्राणी व सरपटणारे', emoji: '🦁', bg: '#FEF3C7' },
+  { id: 'birds', title: 'Birds World', sub: '25+ पक्षी', emoji: '🦚', bg: '#E0F2FE' },
+  { id: 'insects', title: 'Insects & Bugs', sub: '20+ कीटक', emoji: '🦋', bg: '#DCFCE7' },
+  { id: 'music', title: 'Music Studio', sub: '18 वाद्ये (Visual FX)', emoji: '🎹', bg: '#FAE8FF' },
+  { id: 'cactus', title: 'Talking Cactus', sub: 'म्युझिकल बोलणारा मित्र', emoji: '🌵', bg: '#BBF7D0' },
+  { id: 'mirror', title: 'Magic Mirror', sub: 'आरशात स्वतःला पहा', emoji: '🪞', bg: '#FEF9C3' },
+  { id: 'stories', title: 'Bedtime Stories', sub: '36 गोष्टी (MR/HI/EN)', emoji: '📖', bg: '#E0E7FF' },
+  { id: 'games', title: 'Brain Games', sub: 'मजेदार खेळ', emoji: '🎮', bg: '#FFE4E6' },
+  { id: 'spiritual', title: 'Spiritual World', sub: 'मंत्र आणि श्लोक', emoji: '🙏', bg: '#FFEDD5' }
+];
+
+// ========== A FOR APPLE TO Z FOR ZEBRA ==========
+const ABC_FULL = [
+  ['A','Apple','सफरचंद','सेब','🍎'],['B','Ball','चेंडू','गेंद','⚽'],['C','Cat','मांजर','बिल्ली','🐱'],
+  ['D','Dog','कुत्रा','कुत्ता','🐶'],['E','Elephant','हत्ती','हाथी','🐘'],['F','Fish','मासा','मछली','🐟'],
+  ['G','Grapes','द्राक्षे','अंगूर','🍇'],['H','House','घर','घर','🏠'],['I','Ice cream','आईस्क्रीम','आइसक्रीम','🍦'],
+  ['J','Juice','ज्यूस','जूस','🧃'],['K','Kite','पतंग','पतंग','🪁'],['L','Lion','सिंह','शेर','🦁'],
+  ['M','Mango','आंबा','आम','🥭'],['N','Nest','घरटे','घोंसला','🪺'],['O','Orange','संत्री','संतरा','🍊'],
+  ['P','Peacock','मोर','मोर','🦚'],['Q','Queen','राणी','रानी','👑'],['R','Rabbit','ससा','खरगोश','🐰'],
+  ['S','Sun','सूर्य','सूरज','🌞'],['T','Tiger','वाघ','बाघ','🐯'],['U','Umbrella','छत्री','छाता','☂️'],
+  ['V','Van','व्हॅन','वैन','🚐'],['W','Watch','घड्याळ','घड़ी','⌚'],['X','Xylophone','झायलोफोन','ज़ाइलोफोन','🎼'],
+  ['Y','Yak','याक','याक','🐂'],['Z','Zebra','झेब्रा','ज़ेब्रा','🦓']
+].map(([l,w,mr,hi,e]) => ({ l, say: `${l} for ${w}`, en: `${l} for ${w}`, mr, hi, e }));
+
+const MARATHI_FULL = [
+  ['अ','अननस','🍍'],['आ','आई','👩'],['इ','इडलिंबू','🍋'],['ई','ईडलिंबू','🙏'],['उ','उखळ','🥣'],['ऊ','ऊस','🎋'],
+  ['ऋ','ऋषी','🧘'],['ए','एडका','🐏'],['ऐ','ऐरण','⚒️'],['ओ','ओझे','📦'],['औ','औषध','💊'],['अं','अंगठी','💍'],['अः','नमः','🙏'],
+  ['क','कमळ','🪷'],['ख','खडू','🖍️'],['ग','गणपती','🐘'],['घ','घर','🏠'],['ङ','वाङ्मय','📚'],
+  ['च','चमचा','🥄'],['छ','छत्री','☂️'],['ज','जहाज','🚢'],['झ','झेंडा','🚩'],['ञ','चंचल','✨'],
+  ['ट','टमाटर','🍅'],['ठ','ठसा','🔖'],['ड','डबा','🍱'],['ढ','ढग','☁️'],['ण','बाण','🏹'],
+  ['त','तबला','🥁'],['थ','थवा','🕊️'],['द','दरवाजा','🚪'],['ध','धनुष्य','🏹'],['न','नळ','🚰'],
+  ['प','पतंग','🪁'],['फ','फळ','🍎'],['ब','बदक','🦆'],['भ','भटजी','🙏'],['म','मोर','🦚'],
+  ['य','यज्ञ','🔥'],['र','रथ','🛞'],['ल','लसूण','🧄'],['व','वजन','⚖️'],['श','शहामृग','🦤'],
+  ['ष','षटकोन','⬡'],['स','ससा','🐰'],['ह','हत्ती','🐘'],['ळ','कमळ','🪷'],['क्ष','क्षत्रिय','🛡️'],['ज्ञ','ज्ञानेश्वर','📖']
+].map(([l,w,e]) => ({ l, say: `${l} ${w}`, mr:`${l} - ${w}`, en:w, e }));
+
+const HINDI_FULL = [
+  ['अ','अनार','🍎'],['आ','आम','🥭'],['इ','इमली','🌿'],['ई','ईख','🎋'],['उ','उल्लू','🦉'],['ऊ','ऊन','🧶'],
+  ['ऋ','ऋषि','🧘'],['ए','एड़ी','🦶'],['ऐ','ऐनक','👓'],['ओ','ओखली','🥣'],['औ','औरत','👩'],['अं','अंगूर','🍇'],['अः','नमः','🙏'],
+  ['क','कमल','🪷'],['ख','खरगोश','🐰'],['ग','गाय','🐄'],['घ','घर','🏠'],['ङ','ङ','🔤'],
+  ['च','चम्मच','🥄'],['छ','छतरी','☂️'],['ज','जहाज़','🚢'],['झ','झंडा','🚩'],['ञ','ञ','🔤'],
+  ['ट','टमाटर','🍅'],['ठ','ठठेरा','🛠️'],['ड','डमरू','🥁'],['ढ','ढोल','🥁'],['ण','बाण','🏹'],
+  ['त','तरबूज','🍉'],['थ','थर्मस','🍶'],['द','दवात','🖋️'],['ध','धनुष','🏹'],['न','नल','🚰'],
+  ['प','पतंग','🪁'],['फ','फल','🍓'],['ब','बतख','🦆'],['भ','भालू','🐻'],['म','मछली','🐟'],
+  ['य','यज्ञ','🔥'],['र','रथ','🛞'],['ल','लट्टू','🪀'],['व','वन','🌳'],['श','शेर','🦁'],
+  ['ष','षट्कोण','⬡'],['स','सेब','🍎'],['ह','हाथी','🐘'],['क्ष','क्षत्रिय','🛡️'],['त्र','त्रिशूल','🔱'],['ज्ञ','ज्ञानी','📚']
+].map(([l,w,e]) => ({ l, say: `${l} से ${w}`, hi:`${l} - ${w}`, en:w, e }));
+
+const SANSKRIT_FULL = [
+  ['अ','अश्वः','🐎'],['आ','आम्रम्','🥭'],['इ','इन्दुः','🌙'],['ई','ईश्वरः','🙏'],['उ','उष्ट्रः','🐪'],['ऊ','ऊर्णा','🧶'],
+  ['ऋ','ऋषिः','🧘'],['ए','एणः','🦌'],['ऐ','ऐरावतः','🐘'],['ओ','ओदनम्','🍚'],['औ','औषधम्','💊'],['अं','अंशुः','☀️'],['अः','नमः','🙏'],
+  ['क','कमलम्','🪷'],['ख','खगः','🐦'],['ग','गजः','🐘'],['घ','घटः','🏺'],['च','चन्द्रः','🌙'],['छ','छत्रम्','☂️'],
+  ['ज','जलम्','💧'],['झ','झषः','🐟'],['ट','टङ्कः','🛠️'],['ड','डमरुः','🥁'],['त','तरुः','🌳'],['द','दर्पणः','🪞'],
+  ['न','नयनम्','👀'],['प','पुष्पम्','🌸'],['फ','फलम्','🍎'],['ब','बकः','🦢'],['म','मयूरः','🦚'],['य','योगः','🧘'],
+  ['र','रविः','🌞'],['ल','लता','🌿'],['व','वृक्षः','🌳'],['श','शशः','🐰'],['स','सिंहः','🦁'],['ह','हंसः','🦢']
+].map(([l,w,e]) => ({ l, say: `${l} ${w}`, sa:`${l} - ${w}`, en:w, e }));
+
+// ========== 40+ FRUITS & VEGETABLES ==========
+const FRUITS = [
+  ['🍎','Apple','सफरचंद','सेब'],['🍏','Green Apple','हिरवे सफरचंद','हरा सेब'],['🍌','Banana','केळे','केला'],['🥭','Mango','आंबा','आम'],
+  ['🍊','Orange','संत्री','संतरा'],['🍋','Lemon','लिंबू','नींबू'],['🍇','Grapes','द्राक्षे','अंगूर'],['🍉','Watermelon','कलिंगड','तरबूज'],
+  ['🍈','Muskmelon','खरबूज','खरबूजा'],['🍓','Strawberry','स्ट्रॉबेरी','स्ट्रॉबेरी'],['🫐','Blueberry','ब्लूबेरी','ब्लूबेरी'],['🍒','Cherry','चेरी','चेरी'],
+  ['🍑','Peach','पीच / सप्ताळू','आड़ू'],['🍐','Pear','पेरू / नासपाती','नाशपाती'],['🍍','Pineapple','अननस','अनानास'],['🥝','Kiwi','किवी','कीवी'],
+  ['🥥','Coconut','नारळ','नारियल'],['🥑','Avocado','ॲव्होकॅडो','एवोकाडो'],['🫒','Olive','ऑलिव्ह','जैतून'],['🍅','Tomato','टोमॅटो','टमाटर'],
+  ['🥔','Potato','बटाटा','आलू'],['🧅','Onion','कांदा','प्याज़'],['🧄','Garlic','लसूण','लहसुन'],['🥕','Carrot','गाजर','गाजर'],
+  ['🌽','Corn','मका','मक्का'],['🥒','Cucumber','काकडी','खीरा'],['🥬','Spinach','पालक','पालक'],['🥦','Broccoli','ब्रोकोली','ब्रोकली'],
+  ['🍆','Brinjal','वांगे','बैंगन'],['🌶️','Chilli','मिरची','मिर्च'],['🫑','Capsicum','ढोबळी मिरची','शिमला मिर्च'],['🍠','Sweet Potato','रताळे','शकरकंद'],
+  ['🫛','Green Peas','मटार','मटर'],['🍄','Mushroom','मशरूम','मशरूम'],['🥜','Peanut','शेंगदाणा','मूंगफली'],['🌰','Chestnut','चेस्टनट','अखरोट'],
+  ['🫚','Ginger','आले','अदरक'],['🫘','Beans','घेवडा / शेंगा','सेम'],['🎃','Pumpkin','भोपळा','कद्दू'],['🥔','Radish','मुळा','मूली'],
+  ['🥬','Cabbage','कोबी','पत्तागोभी'],['🥦','Cauliflower','फ्लॉवर','फूलगोभी']
+].map(([e,en,mr,hi]) => ({ e, en, mr, hi }));
+
+const ANIMALS = [
+  ['🦁','Lion','सिंह','शेर'],['🐯','Tiger','वाघ','बाघ'],['🐘','Elephant','हत्ती','हाथी'],['🐵','Monkey','माकड','बंदर'],
+  ['🐶','Dog','कुत्रा','कुत्ता'],['🐱','Cat','मांजर','बिल्ली'],['🐄','Cow','गाय','गाय'],['🐃','Buffalo','म्हैस','भैंस'],
+  ['🐴','Horse','घोडा','घोड़ा'],['🐐','Goat','शेळी','बकरी'],['🐑','Sheep','मेंढी','भेड़'],['🐰','Rabbit','ससा','खरगोश'],
+  ['🐻','Bear','अस्वल','भालू'],['🦊','Fox','कोल्हा','लोमड़ी'],['🐺','Wolf','लांडगा','भेड़िया'],['🦌','Deer','हरीण','हिरण'],
+  ['🦒','Giraffe','जिराफ','जिराफ़'],['🦓','Zebra','झेब्रा','ज़ेब्रा'],['🦘','Kangaroo','कांगारू','कंगारू'],['🐪','Camel','उंट','ऊँट'],
+  ['🐍','Snake','साप / सर्प','साँप'],['🐢','Turtle','कासव','कछुआ'],['🐊','Crocodile','मगर','मगरमच्छ'],['🐸','Frog','बेडूक','मेंढक']
+].map(([e,en,mr,hi]) => ({ e, en, mr, hi }));
+
+const BIRDS = [
+  ['🦚','Peacock','मोर','मोर'],['🦜','Parrot','पोपट','तोता'],['🐦','Sparrow','चिमणी','गौरैया'],['🐦‍⬛','Crow','कावळा','कौआ'],
+  ['🕊️','Pigeon','कबुतर','कबूतर'],['🦉','Owl','घुबड','उल्लू'],['🦆','Duck','बदक','बत्तख'],['🦢','Swan','हंस','हंस'],
+  ['🦅','Eagle','गरुड','गरुड़'],['🐔','Hen','कोंबडी','मुर्गी'],['🐓','Rooster','कोंबडा','मुर्गा'],['🐧','Penguin','पेंग्विन','पेंगुइन'],
+  ['🦩','Flamingo','फ्लेमिंगो','फ़्लेमिंगो'],['🦤','Ostrich','शहामृग','शुतुरमुर्ग'],['🪶','Cuckoo','कोकिळा','कोयल'],['🐥','Chick','पिल्लू','चूज़ा'],
+  ['🦃','Turkey','टर्की','टर्की'],['🦅','Falcon','ससाणा','बाज़'],['🐦','Kingfisher','खंड्या','किंगफ़िशर'],['🐦','Myna','मैना','मैना']
+].map(([e,en,mr,hi]) => ({ e, en, mr, hi }));
+
+const INSECTS = [
+  ['🦋','Butterfly','फुलपाखरू','तितली'],['🐝','Honeybee','मधमाशी','मधुमक्खी'],['🐜','Ant','मुंगी','चींटी'],['🐞','Ladybug','ढालकिडा','लेडीबग'],
+  ['🦟','Mosquito','डास','मच्छर'],['🪰','Housefly','माशी','मक्खी'],['🕷️','Spider','कोळी','मकड़ी'],['🐛','Caterpillar','अळी','इल्ली'],
+  ['🦗','Grasshopper','टोळ','टिड्डा'],['🪲','Beetle','भुंगा','भृंग'],['🪳','Cockroach','झुरळ','तिलचट्टा'],['🦂','Scorpion','विंचू','बिच्छू'],
+  ['🐌','Snail','गोगलगाय','घोंघा'],['🪱','Earthworm','गांडूळ','केंचुआ'],['✨','Firefly','काजवा','जुगनू']
+].map(([e,en,mr,hi]) => ({ e, en, mr, hi }));
+
+const SPIRITUAL = [
+  ['🐘','Shri Ganesh','श्री गणेश','श्री गणेश','ॐ गं गणपतये नमः'],
+  ['🙏','Shri Swami Samarth','श्री स्वामी समर्थ','श्री स्वामी समर्थ','श्री स्वामी समर्थ जय जय स्वामी समर्थ'],
+  ['🕉️','Bhagwan Shiv','भगवान शिव','भगवान शिव','ॐ नमः शिवाय'],
+  ['🏹','Shri Ram','श्रीराम','श्रीराम','श्री राम जय राम जय जय राम'],
+  ['🪈','Shri Krishna','श्रीकृष्ण','श्रीकृष्ण','हरे कृष्ण हरे कृष्ण'],
+  ['🌞','Surya Dev','सूर्यदेव','सूर्यदेव','ॐ सूर्याय नमः']
+].map(([e,en,mr,hi,mantra]) => ({ e, en, mr, hi, mantra }));
+
+// ========== 36 BEDTIME STORIES (12 MR, 12 HI, 12 EN) ==========
+const STORIES = {
+  mr: [
+    ['आनंदी आणि चांदण्यांची सफर','एकदा एका शांत गावात आनंदी नावाची गोड परी राहत होती. रात्री टिमटिम तारा आला आणि तिला मऊ ढगांवरून चांदोबाच्या बागेत घेऊन गेला. तिथे चांदोबाने गोड अंगाई गायली आणि आनंदी शांत झोपली.'],
+    ['दयाळू ससा आणि कासव','जंगलात ससा आणि कासव दोघेही खूप चांगले मित्र होते. त्यांनी एकत्र गोड फळे खाल्ली आणि संध्याकाळी आपल्या उबदार घरात जाऊन आराम केला.'],
+    ['हत्तीदादाची मऊ झोप','जंगलातील सर्वात मोठा हत्तीदादा दिवसभर झाडांना पाणी घालायचा. रात्र झाल्यावर तो शांत तळ्याकाठी झोपी गेला.'],
+    ['छोटी चिमणी आणि घरटे','एक छोटी चिमणी दिवसभर आनंदाने गाणे गायची. संध्याकाळ होताच ती आपल्या मऊ घरट्यात पिल्लांसोबत झोपली.'],
+    ['चांदोबाचा आरसा','रात्री आकाशात चांदोबा पाण्याच्या तळ्यात आपले हसरे रूप पाहत होता. त्याने आनंदीला गोड शुभरात्री म्हटले.'],
+    ['फुलपाखराचे रंगीत स्वप्न','एक सुंदर फुलपाखरू गुलाबाच्या फुलावर बसून गोड स्वप्ने पाहत झोपी गेले.'],
+    ['पावसाची शांत गाणी','टप टप पडणाऱ्या पावसाच्या थेंबांनी झाडांना अंगाई गायली. सगळे पक्षी आणि प्राणी शांत झोपले.'],
+    ['मांजरमाऊची उबदार गोधडी','मांजरमाऊने दिवसभर लोकरच्या चेंडूशी खेळ केला आणि रात्री मऊ गोधडीत गुर्र गुर्र करत झोपली.'],
+    ['आंब्याच्या झाडावरचा पोपट','हिरवागार पोपट रोज गोड आंबे खायचा आणि रात्री पानांच्या आड शांत झोपी जायचा.'],
+    ['गाय आणि वासरू','पांढरीशुभ्र गाय आपल्या लाडक्या वासराला चाटून प्रेम करायची आणि रात्री त्याला जवळ घेऊन झोपायची.'],
+    ['तळ्यातील राजहंस','शांत तळ्यावर दोन पांढरे राजहंस हळूच तरंगत होते. चांदण्याच्या प्रकाशात ते गोड झोपेत गेले.'],
+    ['झोपाळू ढग','एक मऊ कापसासारखा ढग दिवसभर फिरून थकला आणि रात्री आकाशातच शांत पहुडला. शुभरात्री बाळा!']
+  ],
+  hi: [
+    ['चंदा मामा और छोटा भालू','एक हरे जंगल में गोलू भालू रहता था। रात में चंदा मामा आए और मीठी लोरी सुनाकर गोलू को सुला दिया।'],
+    ['नन्ही तितली का सपना','एक प्यारी तितली फूलों के ऊपर नाचकर थक गई और गुलाब की पंखुड़ी पर आराम से सो गई।'],
+    ['मीठी आवाज़ वाली कोयल','कोयल दिनभर मीठे गीत गाती थी। शाम को ठंडी हवा चली और वह घोंसले में सो गई।'],
+    ['प्यारा खरगोश और चाँद','छोटे खरगोश ने रात में चमकते चाँद को देखा और उसे प्यार से शुभ रात्रि कहा।'],
+    ['हाथी और शांत नदी','हाथी दादा नदी किनारे ठंडे पानी में नहाकर आराम से नींद की गोद में चले गए।'],
+    ['टिमटिमाता तारा','एक नन्हा तारा खिड़की के पास आया और प्यारे बच्चों के लिए मीठे सपने छोड़ गया।'],
+    ['मोर का सुहाना नाच','बारिश में नाचने के बाद सुंदर मोर पेड़ की डाल पर आराम से सो गया।'],
+    ['गौरेया का घर','नन्ही गौरेया ने अपने छोटे बच्चों को पंखों में समेटा और मीठी नींद सुलाया।'],
+    ['सुनहरा बादल','एक नरम बादल आकाश में धीरे-धीरे तैरते हुए बच्चों को शुभ रात्रि कहकर सो गया।'],
+    ['प्यारी गाय और बछड़ा','सफेद गाय ने अपने छोटे बछड़े को प्यार किया और दोनों शांति से सो गए।'],
+    ['झील के हंस','चाँदनी रात में दो सफेद हंस शांत झील पर तैरते हुए मीठे सपनों में खो गए।'],
+    ['सोती हुई परी','एक प्यारी परी ने अपना जादुई दीया धीमा किया और बच्चों को गहरी, मीठी नींद दी।']
+  ],
+  en: [
+    ['The Little Star and the Cloud','High in the night sky, a tiny star named Blinky floated past a soft cloud and sang a gentle lullaby to sleeping babies.'],
+    ['Sleepy Little Bunny','After hopping through soft green grass all day, the little bunny cuddled in its warm burrow and drifted off to sleep.'],
+    ['The Friendly Moon','Round and glowing, the silver moon smiled down through the window and wished little Anandi sweet, peaceful dreams.'],
+    ['The Butterfly’s Nap','A colorful butterfly rested its gentle wings on a soft pink rose and dreamed of sunny meadows.'],
+    ['Gentle Rain Lullaby','Soft raindrops tapped quietly on the leaves, singing a calm bedtime song to the whole forest.'],
+    ['The Wise Little Owl','A fluffy silver owl watched quietly over the sleeping trees, whispering good night to every bird and squirrel.'],
+    ['The Golden Feather','A soft golden feather floated slowly down to the pillow, bringing warm hugs and cozy sleep.'],
+    ['The Cozy Kitten','After playing with a soft yarn ball, the tiny kitten curled up tightly on a warm blanket and purred softly to sleep.'],
+    ['The Singing River','A calm blue river hummed a slow, gentle melody under the twinkling stars as the night grew peaceful.'],
+    ['The Happy Elephant','A kind baby elephant sprayed cool water under the evening sky and laid down beside Mama for a long, sweet nap.'],
+    ['Two Little Swans','In the quiet moonlit pond, two white swans tucked their heads under their wings and floated peacefully.'],
+    ['Good Night, Little World','The flowers closed their petals, the wind grew whisper-soft, and little Anandi closed her eyes for sweet dreams.']
+  ]
+};
+
+// ========== NAVIGATION ==========
+function setActiveNav(i) { document.querySelectorAll('.nav-item').forEach((el, idx) => el.classList.toggle('active', idx === i)); }
+function goHome() {
+  stopMirror(); window.speechSynthesis.cancel(); setActiveNav(0);
+  document.getElementById('app').innerHTML = `
+    <div style="text-align:center;margin-bottom:10px;"><span class="pill">🌟 ANANDI v3.0 • Complete Edition</span></div>
+    <div class="grid">
+      ${CATEGORIES.map(c => `<div class="cat-card" style="background:${c.bg}" onclick="openSection('${c.id}')"><span class="cat-emoji">${c.emoji}</span><div class="cat-title">${c.title}</div><div class="cat-sub">${c.sub}</div></div>`).join('')}
+    </div>`;
+}
+function openSection(id) {
+  stopMirror(); window.speechSynthesis.cancel();
+  if (id === 'abc') return renderAlphabet('English ABC (A for Apple – Z)', ABC_FULL, 'en-IN');
+  if (id === 'marathi') return renderAlphabet('मराठी वर्णमाला (सर्व)', MARATHI_FULL, 'mr-IN');
+  if (id === 'hindi') return renderAlphabet('हिंदी वर्णमाला (सभी)', HINDI_FULL, 'hi-IN');
+  if (id === 'sanskrit') return renderAlphabet('संस्कृत वर्णमाला', SANSKRIT_FULL, 'hi-IN');
+  if (id === 'fruits') return renderDict('Fruits & Vegetables (40+)', FRUITS);
+  if (id === 'animals') return renderDict('Animals & Reptiles (25+)', ANIMALS);
+  if (id === 'birds') return renderDict('Birds World (20+)', BIRDS);
+  if (id === 'insects') return renderDict('Insects & Bugs (15+)', INSECTS);
+  if (id === 'spiritual') return renderDict('Spiritual World 🙏', SPIRITUAL);
+  if (id === 'music') { setActiveNav(2); return renderMusicStudio(); }
+  if (id === 'cactus') { setActiveNav(1); return renderCactus(); }
+  if (id === 'mirror') { setActiveNav(3); return renderMirror(); }
+  if (id === 'stories') { setActiveNav(4); return renderStories(); }
+  if (id === 'games') return renderGames();
+}
+
+function renderAlphabet(title, list, lang) {
+  document.getElementById('app').innerHTML = `
+    <div class="section-bar"><button class="back-btn" onclick="goHome()">⬅ Home</button><h2 class="section-title">${title}</h2></div>
+    <div class="mini-grid">
+      ${list.map(it => `
+        <div class="item-card" onclick="speak('${esc(it.say)}','${lang}')">
+          <div class="letter-badge">${it.l}</div>
+          <div style="font-size:40px;">${it.e}</div>
+          <div style="font-weight:900;font-size:15px;margin-top:4px;">${it.say}</div>
+          <button class="btn btn-mr" style="margin-top:8px;padding:6px 12px;" onclick="event.stopPropagation();speak('${esc(it.say)}','${lang}')">🔊 Listen</button>
+        </div>`).join('')}
+    </div>`;
+}
+
+function renderDict(title, list) {
+  document.getElementById('app').innerHTML = `
+    <div class="section-bar"><button class="back-btn" onclick="goHome()">⬅ Home</button><h2 class="section-title">${title}</h2></div>
+    ${list.map(it => `
+      <div class="item-card">
+        <span class="big-emoji">${it.e}</span>
+        <div style="font-weight:900;font-size:17px;">${it.en} • <span style="color:#EA580C">${it.mr}</span> • <span style="color:#059669">${it.hi}</span></div>
+        ${it.mantra ? `<div class="pill" style="margin-top:6px;">${it.mantra}</div>` : ''}
+        <div class="lang-btns">
+          <button class="btn btn-en" onclick="speak('${esc(it.en)}','en-IN')">🔊 EN</button>
+          <button class="btn btn-mr" onclick="speak('${esc(it.mr)}','mr-IN')">🔊 मराठी</button>
+          <button class="btn btn-hi" onclick="speak('${esc(it.hi)}','hi-IN')">🔊 हिंदी</button>
+        </div>
+      </div>`).join('')}`;
+}
+
+// ========== VISUAL MUSIC STUDIO (18 INSTRUMENTS) ==========
+function playNote(freq, type = 'sine', dur = 0.5) {
+  const ctx = getCtx(); const o = ctx.createOscillator(); const g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, ctx.currentTime);
+  g.gain.setValueAtTime(0.22, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+  o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur);
+}
+function hitTabla(el, high) {
+  el.classList.remove('hit-anim'); void el.offsetWidth; el.classList.add('hit-anim');
+  const ctx = getCtx(); const o = ctx.createOscillator(); const g = ctx.createGain();
+  o.type = 'triangle'; o.frequency.setValueAtTime(high ? 350 : 120, ctx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(high ? 220 : 56, ctx.currentTime + 0.18);
+  g.gain.setValueAtTime(0.45, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+  o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.26);
+}
+function pluckGuitar(el, freq) {
+  el.classList.remove('pluck'); void el.offsetWidth; el.classList.add('pluck');
+  playNote(freq, 'sawtooth', 0.75);
+}
+function hitPiano(el, freq) {
+  el.classList.add('key-lit'); setTimeout(() => el.classList.remove('key-lit'), 180);
+  playNote(freq, 'sine', 0.55);
+}
+function playInst(el, freq, type, dur) {
+  el.classList.remove('playing'); void el.offsetWidth; el.classList.add('playing');
+  playNote(freq, type, dur);
+}
+
+const EXTRA_INST = [
+  ['🥁','Drum (ड्रम)',90,'square',0.22,'#DC2626'],
+  ['🪈','Flute (बासरी)',587,'sine',0.9,'#10B981'],
+  ['🎼','Xylophone',880,'triangle',0.45,'#8B5CF6'],
+  ['🔔','Bell (घंटा)',1046,'sine',1.1,'#EC4899'],
+  ['🎹','Harmonium',329,'triangle',0.9,'#F59E0B'],
+  ['🪕','Sitar (सतार)',293,'sawtooth',0.85,'#B45309'],
+  ['🎻','Violin',440,'sawtooth',0.8,'#9333EA'],
+  ['🎺','Trumpet',523,'sawtooth',0.6,'#EAB308'],
+  ['🎷','Saxophone',392,'triangle',0.75,'#0D9488'],
+  ['🪘','Dholak (ढोलक)',135,'triangle',0.35,'#EA580C'],
+  ['🥁','Damru (डमरू)',310,'square',0.18,'#7C2D12'],
+  ['🐚','Shankh (शंख)',261,'sine',1.3,'#0284C7'],
+  ['🎵','Tambourine',1200,'square',0.1,'#DB2777'],
+  ['🎶','Veena (वीणा)',349,'triangle',0.95,'#4F46E5'],
+  ['🥁','Cymbal (झांज)',1400,'sawtooth',0.2,'#475569']
+];
+
+function renderMusicStudio() {
+  document.getElementById('app').innerHTML = `
+    <div class="section-bar"><button class="back-btn" onclick="goHome()">⬅ Home</button><h2 class="section-title">Visual Music Studio (18 वाद्ये) 🎹</h2></div>
+    <div class="item-card">
+      <h3>1. Tabla (तबला) — टॅप करा!</h3>
+      <div class="tabla-stage">
+        <div class="tabla-drum baya" onclick="hitTabla(this,false)">बाया (धिन)</div>
+        <div class="tabla-drum" onclick="hitTabla(this,true)">दाया (ता)</div>
+      </div>
+    </div>
+    <div class="item-card">
+      <h3>2. Guitar (गिटार) — तारा वाजवा!</h3>
+      <div class="guitar-body">
+        <div class="guitar-hole"></div>
+        ${[164.8, 196, 246.9, 293.7, 329.6, 392].map(f => `<button class="guitar-string" onclick="pluckGuitar(this,${f})"></button>`).join('')}
+      </div>
+    </div>
+    <div class="item-card">
+      <h3>3. Piano (पियानो)</h3>
+      <div class="piano">
+        ${[['सा',261.6],['रे',293.7],['ग',329.6],['म',349.2],['प',392],['ध',440],['नि',493.9],['सां',523.3]]
+          .map(([n,f]) => `<div class="piano-key" onclick="hitPiano(this,${f})">${n}</div>`).join('')}
+      </div>
+    </div>
+    <div class="item-card">
+      <h3>4 ते 18 — इतर वाद्ये (व्हिज्युअल इफेक्टसह)</h3>
+      <div class="inst-grid">
+        ${EXTRA_INST.map(([e,name,f,t,d,bg]) => `<button class="inst-pad" style="background:${bg}" onclick="playInst(this,${f},'${t}',${d})"><span>${e}</span>${name}</button>`).join('')}
+      </div>
+    </div>`;
+}
+
+// ========== TALKING CACTUS ==========
+function renderCactus() {
+  document.getElementById('app').innerHTML = `
+    <div class="section-bar"><button class="back-btn" onclick="goHome()">⬅ Home</button><h2 class="section-title">Talking Cactus 🌵</h2></div>
+    <div class="cactus-stage">
+      <div id="cactusChar" class="cactus-char">🌵</div>
+      <div id="cactusMsg" style="font-size:18px;font-weight:800;margin:8px 0;">हॅलो आनंदी! बोल आणि नाच!</div>
+      <button id="micBtn" class="mic-btn" onclick="startCactus()">🎤</button>
+      <div class="controls-row">
+        <button class="btn btn-mr" onclick="cactusReact('वाह आनंदी! ला ला ला!','mr-IN')">🎵 मराठी</button>
+        <button class="btn btn-hi" onclick="cactusReact('अरे वाह! नाचो मेरे साथ!','hi-IN')">🎵 हिंदी</button>
+        <button class="btn btn-en" onclick="cactusReact('Yay Anandi! Dance with me!','en-IN')">🎵 English</button>
+      </div>
+    </div>`;
+}
+function cactusReact(text, lang) {
+  const c = document.getElementById('cactusChar'); const m = document.getElementById('cactusMsg');
+  if (m) m.textContent = text; if (c) c.classList.add('cactus-dance');
+  speak(text, lang, 1.05, 1.45);
+  setTimeout(() => c && c.classList.remove('cactus-dance'), 2600);
+}
+function startCactus() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { cactusReact('हॅलो आनंदी! ला ला ला!', 'mr-IN'); return; }
+  const btn = document.getElementById('micBtn'); const rec = new SR();
+  rec.lang = settings.defaultLang === 'en' ? 'en-IN' : settings.defaultLang === 'hi' ? 'hi-IN' : 'mr-IN';
+  btn.classList.add('listening');
+  rec.onresult = (e) => cactusReact(e.results[0][0].transcript, rec.lang);
+  rec.onend = () => btn.classList.remove('listening');
+  rec.start();
+}
+
+// ========== MAGIC MIRROR ==========
+async function renderMirror() {
+  document.getElementById('app').innerHTML = `
+    <div class="section-bar"><button class="back-btn" onclick="goHome()">⬅ Home</button><h2 class="section-title">Magic Mirror 🪞</h2></div>
+    <div class="mirror-box"><video id="mirrorVideo" autoplay playsinline muted></video></div>
+    <div class="item-card" style="margin-top:12px;">
+      <button class="btn btn-mr" onclick="speak('हॅलो आनंदी! किती छान हसतेयस तू!','mr-IN')">🔊 कौतुक ऐका</button>
+      <button class="btn btn-gray" onclick="stopMirror();goHome()">⏹ Close</button>
+    </div>`;
+  try {
+    mirrorStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+    document.getElementById('mirrorVideo').srcObject = mirrorStream;
+  } catch (e) { showToast('Camera permission allow करा.'); }
+}
+
+// ========== 36 BEDTIME STORIES WITH TABS ==========
+function renderStories() {
+  const langCode = storyTab === 'mr' ? 'mr-IN' : storyTab === 'hi' ? 'hi-IN' : 'en-IN';
+  document.getElementById('app').innerHTML = `
+    <div class="section-bar"><button class="back-btn" onclick="goHome()">⬅ Home</button><h2 class="section-title">Bedtime Stories (36) 📖</h2></div>
+    <div class="tab-row">
+      <button class="btn ${storyTab==='mr'?'btn-mr':'btn-gray'}" onclick="storyTab='mr';renderStories()">मराठी (12)</button>
+      <button class="btn ${storyTab==='hi'?'btn-hi':'btn-gray'}" onclick="storyTab='hi';renderStories()">हिंदी (12)</button>
+      <button class="btn ${storyTab==='en'?'btn-en':'btn-gray'}" onclick="storyTab='en';renderStories()">English (12)</button>
+    </div>
+    ${STORIES[storyTab].map(([t,b], i) => `
+      <div class="item-card" style="text-align:left;">
+        <h3 style="margin:0 0 6px;">${i+1}. ${t}</h3>
+        <div class="story-body">${b}</div>
+        <div class="controls-row">
+          <button class="btn btn-mr" onclick="speak('${esc(b)}','${langCode}',0.78)">▶ ऐका</button>
+          <button class="btn btn-gray" onclick="window.speechSynthesis.cancel()">⏹ Stop</button>
+        </div>
+      </div>`).join('')}`;
+}
+
+function renderGames() {
+  const pool = [...ANIMALS.slice(0,12), ...FRUITS.slice(0,12)];
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  let other = pool[Math.floor(Math.random() * pool.length)];
+  while (other.en === target.en) other = pool[Math.floor(Math.random() * pool.length)];
+  const opts = Math.random() > 0.5 ? [target, other] : [other, target];
+  document.getElementById('app').innerHTML = `
+    <div class="section-bar"><button class="back-btn" onclick="goHome()">⬅ Home</button><h2 class="section-title">Brain Games 🎮</h2></div>
+    <div class="item-card">
+      <div style="font-size:20px;font-weight:900;">Find: ${target.mr} (${target.en})</div>
+      <div class="game-grid">${opts.map(o => `<div class="game-opt" onclick="checkGame(this, ${o.en === target.en})">${o.e}</div>`).join('')}</div>
+      <div id="gFb" style="margin-top:12px;font-size:18px;font-weight:800;"></div>
+    </div>`;
+}
+function checkGame(el, ok) {
+  const fb = document.getElementById('gFb');
+  if (ok) { el.classList.add('correct'); fb.textContent = '🎉 शाब्बास आनंदी!'; speak('शाब्बास आनंदी! खूप छान!', 'mr-IN'); setTimeout(renderGames, 1800); }
+  else { el.classList.add('wrong'); fb.textContent = '😊 पुन्हा प्रयत्न करूया!'; }
+}
+
+function openParentGate() {
+  stopMirror();
+  document.getElementById('app').innerHTML = `
+    <div class="section-bar"><button class="back-btn" onclick="goHome()">⬅ Back</button><h2 class="section-title">Parent Lock 🔒</h2></div>
+    <div class="item-card" style="max-width:320px;margin:16px auto;">
+      <p>Enter PIN (Default: <b>1234</b>)</p>
+      <input type="password" id="pinIn" inputmode="numeric" placeholder="****" />
+      <button class="btn btn-mr" style="width:100%;margin-top:10px;" onclick="if(document.getElementById('pinIn').value===settings.pin){showToast('Unlocked! Default language: '+settings.defaultLang)}else{showToast('Wrong PIN')}">Unlock</button>
+    </div>`;
+}
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+goHome();
+</script>
+</body>
+</html>
